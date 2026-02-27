@@ -262,7 +262,7 @@ export default function ReadPage() {
           title={currentSection.title}
           onRevealed={handleSmokeRevealed}
         >
-          <div className="bg-gray-900 border border-gray-700 rounded-2xl p-6 sm:p-8">
+          <div className="bg-gray-900 border border-gray-700 rounded-2xl p-8 sm:p-10 min-h-[300px] flex items-start">
             <p className="text-lg leading-relaxed text-gray-200">
               {currentSection.content}
             </p>
