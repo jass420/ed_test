@@ -3,25 +3,63 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0a0a1a;
+  --foreground: #e8e8f0;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+@keyframes engine-idle {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(0.5px) translateY(-0.5px); }
+  50% { transform: translateX(-0.5px) translateY(0.5px); }
+  75% { transform: translateX(0.5px) translateY(0.5px); }
+}
+
+@keyframes boost-flash {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+@keyframes checkered-wave {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 0; }
+}
+
+@keyframes car-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.animate-engine-idle {
+  animation: engine-idle 0.15s infinite;
+}
+
+.animate-boost {
+  animation: boost-flash 0.6s ease-out;
+}
+
+.animate-car-bounce {
+  animation: car-bounce 0.3s ease-in-out;
+}
+
+.checkered-flag {
+  background-image:
+    linear-gradient(45deg, #333 25%, transparent 25%),
+    linear-gradient(-45deg, #333 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #333 75%),
+    linear-gradient(-45deg, transparent 75%, #333 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
 }
